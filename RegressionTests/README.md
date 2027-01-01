@@ -11,7 +11,7 @@ dotnet build RegressionTests/VRCVideoCacher.Tests -c Release -p:SelfContained=fa
 dotnet test RegressionTests/VRCVideoCacher.Tests -c Release --no-build
 ```
 
-Without `VvcRoot`, they run against this branch, which is plain `main`, and all of them fail.
+Without `VvcRoot`, they run against this branch, which is plain `main`, and all of them fail, except `YtdlpRunsWithCookiesStillTakeTurns`, which guards behaviour that has to stay.
 
 | Test | Branch |
 | --- | --- |
@@ -25,3 +25,14 @@ Without `VvcRoot`, they run against this branch, which is plain `main`, and all 
 | `FailedYtdlpUpdateKeepsTheWorkingOne` | `fix/interrupted-tool-update` |
 | `EvictionSkipsAFileThatIsBeingPlayed` | `fix/cached-file-in-use` |
 | `BrokenConfigIsKept` | `fix/keep-broken-config` |
+| `PlayingACachedVideoProtectsItFromEviction` | `fix/cache-eviction-order` |
+| `PlaybackDoesNotWaitForADownloadWithoutCookies`, `YtdlpRunsWithCookiesStillTakeTurns` | `fix/downloads-block-playback` |
+| `FailedDownloadLeavesNothingInTemp` | `fix/leftover-temp-files` |
+| `ChattyYtdlpDoesNotBlockTheQueue` | `fix/vrdancing-download-hang` |
+| `UpdatedStubDoesNotReplaceTheOriginalBackup` | `fix/keep-original-ytdlp` |
+| `PyPyDanceErrorIsNotAVideoId` | `fix/pypydance-failed-lookup` |
+| `UnreachableRedirectCheckKeepsTheUrl` | `fix/redirect-check-failure` |
+| `FailedFallbackIsNotAnsweredAsAUrl` | `fix/failed-fallback-response` |
+| `CachedVideoIsNotDownloadedAgain` | `fix/skip-cached-downloads` |
+| `InterruptedCacheWriteIsCleanedUp` | `fix/unfinished-cache-files` |
+| `OneBadPreCacheListDoesNotStopStartup` | `fix/precache-list-failure` |
